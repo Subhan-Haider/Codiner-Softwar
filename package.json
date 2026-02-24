@@ -140,7 +140,7 @@
     "@types/uuid": "^10.0.0",
     "@vercel/sdk": "^1.18.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "ai": "^5.0.15",
+    "ai": "^5.0.138",
     "archiver": "^7.0.1",
     "better-sqlite3": "^12.6.0",
     "cheerio": "^1.2.0",
