@@ -81,6 +81,56 @@ export function initializeDatabase(): BetterSQLite3Database<typeof schema> & {
 
   _db = drizzle(sqlite, { schema });
 
+  // Bootstrap migration tracking for databases that existed before Drizzle migrations
+  // were introduced. Without this, migrate() would try to re-run migration 0000
+  // (CREATE TABLE apps) on an existing database, fail, and never reach migration 0005
+  // which creates the language_model_providers table.
+  //
+  // The checkpoint values below correspond to migration 0004_flawless_jigsaw:
+  // hash = sha256 of 0004_flawless_jigsaw.sql, created_at = journal "when" timestamp.
+  const MIGRATION_0004_HASH =
+    "8433dd3066c22d076355284235b3efa23fa7eeec69000b4880b795aaabf26b63";
+  const MIGRATION_0004_TIMESTAMP = 1746556241557;
+
+  try {
+    const appsTableExists = sqlite
+      .prepare(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='apps'",
+      )
+      .get();
+
+    if (appsTableExists) {
+      sqlite
+        .prepare(
+          `CREATE TABLE IF NOT EXISTS __drizzle_migrations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            hash text NOT NULL,
+            created_at numeric
+          )`,
+        )
+        .run();
+
+      const lastMigration = sqlite
+        .prepare(
+          "SELECT created_at FROM __drizzle_migrations ORDER BY created_at DESC LIMIT 1",
+        )
+        .get() as { created_at: number } | undefined;
+
+      if (!lastMigration) {
+        // Apps table exists but no migration history: bootstrap with migration 0004
+        // so that Drizzle only runs migrations 0005+ (which create language_model_providers etc.)
+        sqlite
+          .prepare(
+            "INSERT INTO __drizzle_migrations (hash, created_at) VALUES (?, ?)",
+          )
+          .run(MIGRATION_0004_HASH, MIGRATION_0004_TIMESTAMP);
+        logger.log("Bootstrapped migration tracking for pre-existing database");
+      }
+    }
+  } catch (error) {
+    logger.error("Failed to bootstrap migration tracking:", error);
+  }
+
   try {
     const migrationsFolder = path.join(__dirname, "..", "..", "drizzle");
     if (!fs.existsSync(migrationsFolder)) {
