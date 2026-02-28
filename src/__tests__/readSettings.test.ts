@@ -53,19 +53,17 @@ describe("readSettings", () => {
       );
       expect(scrubSettings(result)).toMatchInlineSnapshot(`
         {
+          "appFontSize": "normal",
           "customSystemPrompt": "",
-          "enableAutoFixProblems": false,
           "enableAutoUpdate": true,
+          "enableGlassmorphism": true,
           "enableHaptics": true,
-          "enableProLazyEditsMode": true,
-          "enableProSmartFilesContextMode": true,
-          "experiments": {},
+          "hasCompletedOnboarding": false,
           "hasRunBefore": false,
           "isRunning": false,
           "lastKnownPerformance": undefined,
           "providerSettings": {},
           "releaseChannel": "stable",
-          "selectedChatMode": "build",
           "selectedModel": {
             "name": "auto",
             "provider": "auto",
@@ -273,19 +271,17 @@ describe("readSettings", () => {
 
       expect(scrubSettings(result)).toMatchInlineSnapshot(`
         {
+          "appFontSize": "normal",
           "customSystemPrompt": "",
-          "enableAutoFixProblems": false,
           "enableAutoUpdate": true,
+          "enableGlassmorphism": true,
           "enableHaptics": true,
-          "enableProLazyEditsMode": true,
-          "enableProSmartFilesContextMode": true,
-          "experiments": {},
+          "hasCompletedOnboarding": false,
           "hasRunBefore": false,
           "isRunning": false,
           "lastKnownPerformance": undefined,
           "providerSettings": {},
           "releaseChannel": "stable",
-          "selectedChatMode": "build",
           "selectedModel": {
             "name": "auto",
             "provider": "auto",
