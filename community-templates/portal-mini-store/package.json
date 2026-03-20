@@ -22,7 +22,7 @@
     "db:seed": "tsx src/lib/seed.ts"
   },
   "dependencies": {
-    "next": "^14.0.0",
+    "next": "^16.2.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "@payloadcms/db-postgres": "^0.2.0",
